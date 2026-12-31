@@ -23,7 +23,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 p, ul { margin: 0; }
 .bold, strong { font-weight: 600; color: var(--heading); }
 .content { width: min(960px, 100% - 2 * var(--gutter)); margin-inline: auto; }
-.main { padding-block: 36px 54px; }
+.main { padding-block: 32px 54px; }
 h1, h2, h3 {
     font-family: var(--serif);
     font-weight: 400;
@@ -46,26 +46,27 @@ h2 { display: flex; align-items: center; gap: 10px; font-size: 1.82rem; margin: 
 }
 .section-icon { width: 22px; height: 22px; color: var(--link); }
 .btn-icon { width: 16px; height: 16px; vertical-align: middle; }
-h3 { font-size: 1.55rem; margin: 34px 0 0; display: flex; align-items: center; gap: 16px; }
+h3 { font-size: 1.55rem; margin: 28px 0 0; display: flex; align-items: center; gap: 16px; }
 h4 {
     margin: 0 0 7px;
     color: var(--heading);
-    font-size: 1.12rem;
+    font-size: 1.15rem;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.42;
     letter-spacing: -.012em;
-    text-wrap: pretty;
+    text-wrap: balance;
 }
 h4 a { color: inherit; }
 h4 a:hover { color: var(--link); }
 
-.header-div { display: flex; align-items: center; gap: 36px; padding-block: 46px 32px; }
+.header { border-top: 3px solid var(--link); }
+.header-div { display: flex; align-items: center; gap: 36px; padding-block: 40px 32px; }
 .header-profile-picture {
     flex: none;
-    width: 148px;
+    width: 156px;
     aspect-ratio: 1;
     border: 1px solid var(--line);
-    padding: 4px;
+    padding: 5px;
     background: white url(files/me.png) center / cover no-repeat content-box;
 }
 .header-subtitle { color: var(--muted); font-size: 1.08rem; margin: 7px 0 17px; }
@@ -74,13 +75,22 @@ h4 a:hover { color: var(--link); }
 .navigation {
     justify-content: space-between;
     gap: 9px 24px;
-    padding-block: 15px;
+    padding-block: 13px;
     border-block: 1px solid var(--line);
     font-size: .96rem;
     font-weight: 600;
 }
 .navigation a { color: var(--heading); }
-.navigation a:hover { color: var(--link); }
+.navigation a:hover { color: var(--link); text-underline-offset: 6px; }
+@media (min-width: 831px) {
+    .navigation {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: white;
+    }
+    h2, h3 { scroll-margin-top: 76px; }
+}
 
 .intro { font-size: 1.04rem; line-height: 1.75; }
 .intro .opening-note {
@@ -95,16 +105,29 @@ h4 a:hover { color: var(--link); }
     line-height: 1.68;
 }
 
-section { margin-top: 42px; padding-top: 26px; border-top: 1px solid var(--line); }
-.profile-section h2 { margin-bottom: 18px; }
+section { margin-top: 38px; }
+section h2 { gap: 12px; }
+section h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    margin-left: 6px;
+}
+.papers-heading h2 { flex: 1; }
+.papers-heading h2::after { display: none; }
+.profile-section h2 { margin-bottom: 20px; }
 .profile-section + .profile-section { margin-top: 30px; }
 .dated-list { list-style: none; padding: 0; }
 .dated-list li {
     display: grid;
-    grid-template-columns: 105px minmax(0, 1fr);
+    grid-template-columns: 112px minmax(0, 1fr);
     gap: 16px;
 }
 .dated-list li + li, .activity-list div + div { margin-top: 10px; }
+.dated-list li { padding-left: 34px; }
+.dated-list time, .date { font-weight: 500; }
+.activity-list, #contact + p { padding-left: 34px; }
 .dated-list time, .date {
     color: var(--muted);
     font-size: .94rem;
@@ -115,14 +138,15 @@ section { margin-top: 42px; padding-top: 26px; border-top: 1px solid var(--line)
 
 .papers-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .papers-heading a { font-size: .94rem; }
-.years { gap: 22px; margin-top: 16px; font-size: .96rem; font-weight: 600; }
-.years a { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #c8d2dc; }
-.years a:hover { text-decoration-color: var(--link); }
+.years { gap: 10px; margin-top: 18px; font-size: .94rem; font-weight: 500; }
+.years a { padding: 3px 13px; border: 1px solid #c8d2dc; border-radius: 4px; }
+.years a:hover { border-color: var(--link); text-decoration: none; }
+h3 { color: var(--link); font-variant-numeric: lining-nums; }
 h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .publication {
     display: flex;
     align-items: flex-start;
-    gap: 28px;
+    gap: 30px;
     padding-block: 24px;
     font-size: .98rem;
     line-height: 1.6;
@@ -130,17 +154,17 @@ h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .publication + .publication { border-top: 1px solid var(--line); }
 .publication:last-child { padding-bottom: 0; }
 .row-media {
-    flex: 0 0 196px;
-    height: 118px;
+    flex: 0 0 208px;
+    height: 126px;
     background: white center / contain no-repeat;
     border: 1px solid var(--line);
-    padding: 6px;
+    padding: 8px;
     background-origin: content-box;
 }
 .book-entry .row-media { flex-basis: 228px; height: 166px; }
 .row-text { flex: 1; min-width: 0; }
 .authors, .venue { color: var(--muted); font-size: .96rem; }
-.venue { margin-top: 4px; font-style: italic; }
+.venue { margin-top: 4px; font-style: italic; color: #435b72; }
 .award-badge { margin-left: 8px; color: #864426; font-style: normal; font-weight: 600; }
 .btn, .paper-abstract summary {
     display: inline-block;
@@ -199,7 +223,8 @@ h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
     .section-icon { width: 20px; height: 20px; }
     .navigation { font-size: .9rem; gap: 9px 18px; }
     .intro { font-size: 1rem; }
-    section { margin-top: 32px; padding-top: 21px; }
+    section { margin-top: 32px; }
+    .dated-list li, .activity-list, #contact + p { padding-left: 0; }
     h2 { font-size: 1.54rem; }
     .profile-section h2 { margin-bottom: 14px; }
     .dated-list li { display: block; }
@@ -207,7 +232,8 @@ h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
     .dated-list li + li { margin-top: 14px; }
     .papers-heading { display: block; }
     .papers-heading a { display: inline-block; margin-top: 7px; }
-    .years { margin-top: 12px; }
+    .years { margin-top: 12px; gap: 7px; }
+    .years a { padding: 4px 10px; }
     h3 { margin-top: 25px; font-size: 1.38rem; }
     .publication { flex-direction: column; align-items: stretch; gap: 16px; padding-block: 20px; }
     .row-media, .book-entry .row-media { flex: none; height: 150px; width: 100%; }
